@@ -1,0 +1,26 @@
+[project]
+name = "awesome-python-talks"
+version = "0"
+description = "Curated Python talks: dataset, validation and README generation"
+requires-python = ">=3.10"
+dependencies = ["pyyaml"]
+
+[dependency-groups]
+# Installed by default by `uv run`; needed for tests, linting and the 2017 archive tools.
+dev = ["pytest", "beautifulsoup4", "ruff"]
+# Opt-in only: uv run --group linkcheck python scripts/check_links.py
+linkcheck = ["yt-dlp"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]  # long message strings are fine; formatting is not linted

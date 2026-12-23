@@ -1,0 +1,22 @@
+# Resources deliberately not published (curator decisions, each with a reason), and moved URLs with their replacements.
+
+- url: https://medium.com/@baditaflorin/top-100-python-articles-on-medium-until-jan-2017-23ca8bc5ee87
+  reason: 'Treated as removed: returned HTTP 410 Gone during link checking.'
+  replaced_by: null
+- url: https://www.oreilly.com/ideas/the-evolution-of-devops
+  reason: General DevOps article, not specific to Python. Moved to https://www.oreilly.com/radar/the-evolution-of-devops/
+    before exclusion.
+  replaced_by: null
+- url: https://www.oreilly.com/learning/python-cookbook-concurrency
+  reason: Redirects to the current O'Reilly URL; same article at its new address.
+  replaced_by: https://www.oreilly.com/content/python-cookbook-concurrency/
+- url: https://www.reddit.com/r/learnpython/comments/5xo8zr/i_have_a_function_that_parses_a_large_block_of/
+  reason: Single Q&A thread, not a lasting learning resource.
+  replaced_by: null
+- url: https://www.youtube.com/results?search_query=python+david+beazley
+  reason: YouTube search results page, not a resource.
+  replaced_by: null
+- url: https://www.youtube.com/watch?v=dC9vdQkU-xI
+  reason: Video removed (third-party re-upload). The official NDC London 2017 recording could not be confirmed as
+    the same recording, and the talk is not Python-specific.
+  replaced_by: null

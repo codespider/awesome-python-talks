@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UV_PYTHON_DOWNLOADS: never # use the interpreter from setup-python
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install dependencies from uv.lock
+        run: uv sync --locked
+        env:
+          UV_PYTHON: ${{ steps.python.outputs.python-path }}
+
+      # Gate prerequisite: every quality gate below runs only if this step succeeded,
+      # which in turn requires checkout, setup and installation to have succeeded.
+      - name: Confirm link-check dependencies are absent
+        id: isolation
+        run: |
+          uv run --offline --no-sync python - <<'EOF'
+          import importlib.util
+          import sys
+          from pathlib import Path
+
+          print("environment:", sys.prefix)
+          if Path(sys.prefix).resolve() != Path(".venv").resolve():
+              sys.exit("not running in the project virtual environment")
+          if importlib.util.find_spec("yt_dlp") is not None:
+              sys.exit("yt-dlp is installed; the linkcheck group must not be installed in CI")
+          EOF
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync ruff check .
+
+      - name: Formatting
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync ruff format --check .
+
+      - name: Tests
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync pytest -q
+
+      - name: Dataset validation
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync python scripts/validate_data.py
+
+      - name: README freshness
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync python scripts/build_readme.py --check
+
+      - name: Historical archive reconciliation
+        if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
+        run: uv run --offline --no-sync python scripts/validate_data.py --reconcile-bookmarks

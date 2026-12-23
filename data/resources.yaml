@@ -1,0 +1,70 @@
+# Non-video resources (articles, books, repositories, curated lists, discussions).
+
+- title: 'DDD: Repository Implementation Patterns'
+  type: article
+  authors:
+  - Jimmy Bogard
+  tags:
+  - domain-driven-design
+  - repository-pattern
+  url: https://lostechies.com/jimmybogard/2009/09/03/ddd-repository-implementation-patterns/
+- title: Python 3 Patterns, Recipes and Idioms
+  type: book
+  authors: []
+  tags:
+  - design-patterns
+  - idioms
+  url: https://python-3-patterns-idioms-test.readthedocs.io/en/latest/index.html
+- title: 'Python Cookbook: Concurrency'
+  type: book
+  authors:
+  - David Beazley
+  - Brian Jones
+  tags:
+  - concurrency
+  - threads
+  - cookbook
+  url: https://www.oreilly.com/content/python-cookbook-concurrency/
+- title: Best Python Videos
+  type: curated-list
+  authors: []
+  tags:
+  - talks
+  - videos
+  url: https://www.fullstackpython.com/best-python-videos.html
+- title: jackdied/talks
+  type: curated-list
+  authors: []
+  tags:
+  - talks
+  - slides
+  url: https://github.com/jackdied/talks/blob/gh-pages/README.md
+- title: 'JanVanRyswyck/awesome-talks: Awesome online talks and screencasts'
+  type: curated-list
+  authors: []
+  tags:
+  - talks
+  - videos
+  - general-programming
+  url: https://github.com/JanVanRyswyck/awesome-talks
+- title: jhermann/awesome-python-talks
+  type: curated-list
+  authors: []
+  tags:
+  - talks
+  - videos
+  url: https://github.com/jhermann/awesome-python-talks
+- title: 's16h/py-must-watch: Must-watch videos about Python'
+  type: curated-list
+  authors: []
+  tags:
+  - talks
+  - videos
+  url: https://github.com/s16h/py-must-watch
+- title: 'kennethreitz/setup.py: A Human''s Ultimate Guide to setup.py'
+  type: repository
+  authors: []
+  tags:
+  - packaging
+  - setuptools
+  url: https://github.com/kennethreitz/setup.py

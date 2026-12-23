@@ -1,0 +1,492 @@
+# Curated Python talks. One entry per talk; see openspec/changes/phase1-curate-dataset/specs/curated-dataset.
+# year = year the talk was presented (not upload year). Unknown values are null.
+
+- title: Advanced Python or Understanding Python
+  speakers:
+  - Thomas Wouters
+  event: Google Tech Talks
+  year: 2007
+  duration_seconds: 4544
+  category: Advanced Python
+  tags:
+  - descriptors
+  - metaclasses
+  - decorators
+  - garbage-collection
+  - cpython
+  url: https://www.youtube.com/watch?v=uOzdG3lwcB4
+  alternative_urls: []
+- title: 'Class Decorators: Radically Simple'
+  speakers:
+  - Jack Diederich
+  event: PyCon US
+  year: 2009
+  duration_seconds: 1533
+  category: Advanced Python
+  tags:
+  - decorators
+  - metaprogramming
+  url: https://www.youtube.com/watch?v=cAGliEJV9_o
+  alternative_urls: []
+- title: 'Mastering Team Play: Four powerful examples of composing Python tools'
+  speakers:
+  - Raymond Hettinger
+  event: PyCon US
+  year: 2010
+  duration_seconds: null
+  category: Advanced Python
+  tags:
+  - data-structures
+  - standard-library
+  - algorithms
+  url: https://archive.org/details/pyvideo_307___mastering-team-play-four-powerful-examples-of-composing-python-tools-184
+  alternative_urls:
+  - https://pyvideo.org/pycon-us-2010/pycon-2010--mastering-team-play--four-powerful-ex.html
+- title: 'Pythonic Objects: implementing productive APIs with the Python Data Model'
+  speakers:
+  - Luciano Ramalho
+  event: PyCon US
+  year: 2016
+  duration_seconds: 10913
+  category: Advanced Python
+  tags:
+  - data-model
+  - dunder-methods
+  - api-design
+  - tutorial
+  url: https://www.youtube.com/watch?v=k55d3ZUF3ZQ
+  alternative_urls:
+  - https://pyvideo.org/pycon-us-2016/luciano-ramalho-pythonic-objects-implementing-productive-apis-with-the-python-data-model.html
+- title: 'Useful Namespaces: Context Managers and Decorators'
+  speakers:
+  - Jack Diederich
+  event: PyCon US
+  year: 2011
+  duration_seconds: 1485
+  category: Advanced Python
+  tags:
+  - context-managers
+  - decorators
+  url: https://archive.org/details/pyvideo_395___useful-namespaces-context-managers-and-decorators
+  alternative_urls:
+  - https://www.youtube.com/watch?v=jPPfGTIkThg
+- title: Computational Statistics
+  speakers:
+  - Allen Downey
+  event: SciPy
+  year: 2017
+  duration_seconds: 7502
+  category: Data Engineering and Data Science
+  tags:
+  - statistics
+  - tutorial
+  url: https://www.youtube.com/watch?v=He9MCbs1wgE
+  alternative_urls: []
+- title: Pandas From The Ground Up
+  speakers:
+  - Brandon Rhodes
+  event: PyCon US
+  year: 2015
+  duration_seconds: 8697
+  category: Data Engineering and Data Science
+  tags:
+  - pandas
+  - dataframes
+  - tutorial
+  url: https://www.youtube.com/watch?v=5JnMutdy6Fw
+  alternative_urls: []
+- title: Top 5 uses of Redis as a Database
+  speakers:
+  - Dave Nielsen
+  event: PyData Seattle
+  year: 2015
+  duration_seconds: 2168
+  category: Data Engineering and Data Science
+  tags:
+  - redis
+  - databases
+  - sponsor-talk
+  url: https://www.youtube.com/watch?v=jTTlBc2-T9Q
+  alternative_urls: []
+- title: Deleting Code Is Hard And You Should Do It
+  speakers:
+  - Jack Diederich
+  event: PyOhio
+  year: 2012
+  duration_seconds: 2256
+  category: Engineering Practices
+  tags:
+  - maintenance
+  - refactoring
+  - simplicity
+  url: https://www.youtube.com/watch?v=Ajln82vwycs
+  alternative_urls: []
+- title: How To Shut Down Tolkien
+  speakers:
+  - Brandon Rhodes
+  event: PyGotham
+  year: 2014
+  duration_seconds: 2561
+  category: Engineering Practices
+  tags:
+  - code-review
+  - feedback
+  - collaboration
+  url: https://www.youtube.com/watch?v=qVlqBxpCG24
+  alternative_urls: []
+- title: 'OpenERP: 100% pythonic way for business management'
+  speakers:
+  - Davide Corio
+  event: EuroPython
+  year: 2011
+  duration_seconds: 3017
+  category: Engineering Practices
+  tags:
+  - case-study
+  - erp
+  - openerp
+  url: https://www.youtube.com/watch?v=b70_GgWpH40
+  alternative_urls:
+  - https://pyvideo.org/europython-2011/openerp-100-pythonic-way-for-business-managemen.html
+- title: 'Spotify and Python: love at first sight'
+  speakers:
+  - Jon Åslund
+  event: EuroPython
+  year: 2011
+  duration_seconds: 1949
+  category: Engineering Practices
+  tags:
+  - case-study
+  - spotify
+  url: https://www.youtube.com/watch?v=GZ9DzDJCe90
+  alternative_urls:
+  - https://pyvideo.org/europython-2011/spotify-and-python-love-at-first-sight.html
+- title: What Makes Python Awesome
+  speakers:
+  - Raymond Hettinger
+  event: PyCon US
+  year: 2013
+  duration_seconds: 2576
+  category: Keynotes
+  tags:
+  - keynote
+  - language-design
+  - python-philosophy
+  url: https://www.youtube.com/watch?v=NfngrdLv9ZQ
+  alternative_urls: []
+- title: 5 ways to deploy your Python web app in 2017
+  speakers:
+  - Andrew T. Baker
+  event: PyCon US
+  year: 2017
+  duration_seconds: 1677
+  category: Packaging and Deployment
+  tags:
+  - deployment
+  - heroku
+  - aws-lambda
+  - docker
+  - flask
+  url: https://www.youtube.com/watch?v=vGphzPLemZE
+  alternative_urls: []
+- title: 'Keynote: Kubernetes for Pythonistas'
+  speakers:
+  - Kelsey Hightower
+  event: PyCon US
+  year: 2017
+  duration_seconds: 2003
+  category: Packaging and Deployment
+  tags:
+  - keynote
+  - kubernetes
+  - containers
+  url: https://www.youtube.com/watch?v=u_iAXzy3xBA
+  alternative_urls: []
+- title: Share Your Code! Python Packaging Without Complication
+  speakers:
+  - Dave Forgac
+  event: PyCon US
+  year: 2017
+  duration_seconds: 1762
+  category: Packaging and Deployment
+  tags:
+  - packaging
+  - pypi
+  - setuptools
+  url: https://www.youtube.com/watch?v=qOH-h-EKKac
+  alternative_urls: []
+- title: Shipping Software To Users With Python
+  speakers:
+  - Glyph
+  event: PyCon US
+  year: 2016
+  duration_seconds: 2707
+  category: Packaging and Deployment
+  tags:
+  - distribution
+  - packaging
+  - application-bundling
+  url: https://www.youtube.com/watch?v=5BqAeN-F9Qs
+  alternative_urls: []
+- title: 10 Tips for Pythonic Code
+  speakers:
+  - Michael Kennedy
+  event: JetBrains webinar
+  year: null
+  duration_seconds: 4396
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - pythonic-code
+  - webinar
+  url: https://www.youtube.com/watch?v=_O23jIXsshs
+  alternative_urls: []
+- title: 'A Python Æsthetic: Beauty and Why I Python'
+  speakers:
+  - Brandon Rhodes
+  event: PyCon Canada
+  year: 2012
+  duration_seconds: 2816
+  category: Python Fundamentals and Idioms
+  tags:
+  - python-philosophy
+  - readability
+  url: https://www.youtube.com/watch?v=x-kB2o8sd5c
+  alternative_urls: []
+- title: Comprehensible Comprehensions
+  speakers:
+  - Trey Hunner
+  event: PyCon AU
+  year: 2017
+  duration_seconds: 1748
+  category: Python Fundamentals and Idioms
+  tags:
+  - comprehensions
+  - readability
+  url: https://www.youtube.com/watch?v=5_cJIcgM7rw
+  alternative_urls: []
+- title: Elegant Solutions for Everyday Python Problems
+  speakers:
+  - Nina Zakharenko
+  event: PyCon Russia
+  year: 2017
+  duration_seconds: 2620
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - magic-methods
+  - iterators
+  - context-managers
+  url: https://www.youtube.com/watch?v=ZfKs-GDQyGs
+  alternative_urls: []
+- title: I love being Pythonic
+  speakers:
+  - Busra Koken
+  event: PyCon UK
+  year: 2016
+  duration_seconds: 1645
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - pythonic-code
+  url: https://www.youtube.com/watch?v=h4kQ_69_Vy0
+  alternative_urls:
+  - https://pyvideo.org/pycon-uk-2016/i-love-being-pythonic.html
+- title: Modern Python Patterns and Idioms
+  speakers:
+  - Alex Martelli
+  event: PyCon Italia
+  year: 2015
+  duration_seconds: 1538
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - pythonic-code
+  url: https://www.youtube.com/watch?v=LeuChRCByZc
+  alternative_urls: []
+- title: On Being Pythonic
+  speakers:
+  - Peter Lovett
+  event: PyCon AU
+  year: 2015
+  duration_seconds: 2783
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - pythonic-code
+  - design-patterns
+  url: https://www.youtube.com/watch?v=R4AeB85gEeU
+  alternative_urls: []
+- title: Prehistoric Patterns in Python
+  speakers:
+  - Lennart Regebro
+  event: PyCon US
+  year: 2017
+  duration_seconds: 1758
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - legacy-code
+  - performance-myths
+  url: https://www.youtube.com/watch?v=V5-JH23Vk0I
+  alternative_urls: []
+- title: Python idioms to help you write good code
+  speakers:
+  - Marc-André Lemburg
+  event: EuroPython
+  year: 2015
+  duration_seconds: 1652
+  category: Python Fundamentals and Idioms
+  tags:
+  - idioms
+  - pythonic-code
+  url: https://www.youtube.com/watch?v=goS8qerBlBA
+  alternative_urls:
+  - https://pyvideo.org/europython-2015/python-idioms-to-help-you-write-good-code.html
+- title: Python Tips, Tricks and Hidden Features
+  speakers:
+  - Dustin Ingram
+  event: Philadelphia Python Users Group
+  year: 2015
+  duration_seconds: 4134
+  category: Python Fundamentals and Idioms
+  tags:
+  - tips-and-tricks
+  - collections
+  - metaclasses
+  - meetup
+  url: https://www.youtube.com/watch?v=uWGPxYDo87Q
+  alternative_urls: []
+- title: 'The Naming of Ducks: Where Dynamic Types Meet Smart Conventions'
+  speakers:
+  - Brandon Rhodes
+  event: PyCon US
+  year: 2013
+  duration_seconds: 1817
+  category: Python Fundamentals and Idioms
+  tags:
+  - naming
+  - duck-typing
+  - readability
+  url: https://www.youtube.com/watch?v=YklKUuDpX5c
+  alternative_urls: []
+- title: Designing a Pythonic Interface
+  speakers:
+  - Honza Král
+  event: EuroPython
+  year: 2016
+  duration_seconds: 2328
+  category: Software Design and Architecture
+  tags:
+  - api-design
+  - elasticsearch
+  - library-design
+  url: https://www.youtube.com/watch?v=FPQrUuddT0s
+  alternative_urls: []
+- title: Object Oriented Programming Paradigms in Python
+  speakers: []
+  event: Chennaipy meetup
+  year: 2015
+  duration_seconds: 1683
+  category: Software Design and Architecture
+  tags:
+  - object-oriented-programming
+  - duck-typing
+  - meetup
+  url: https://vimeo.com/133460650
+  alternative_urls: []
+- title: Python Design Patterns 1
+  speakers:
+  - Brandon Rhodes
+  event: PyOhio
+  year: 2012
+  duration_seconds: 4070
+  category: Software Design and Architecture
+  tags:
+  - design-patterns
+  - refactoring
+  url: https://www.youtube.com/watch?v=Er5K_nR5lDQ
+  alternative_urls: []
+- title: Stop Writing Classes
+  speakers:
+  - Jack Diederich
+  event: PyCon US
+  year: 2012
+  duration_seconds: 1649
+  category: Software Design and Architecture
+  tags:
+  - classes
+  - simplicity
+  - refactoring
+  url: https://www.youtube.com/watch?v=o9pEzgHorH0
+  alternative_urls: []
+- title: The Clean Architecture in Python
+  speakers:
+  - Brandon Rhodes
+  event: PyOhio
+  year: 2014
+  duration_seconds: 2993
+  category: Software Design and Architecture
+  tags:
+  - clean-architecture
+  - refactoring
+  - io-isolation
+  url: https://www.youtube.com/watch?v=DJtef410XaM
+  alternative_urls:
+  - https://archive.org/details/pyvideo_2840___The_Clean_Architecture_in_Python
+- title: The End Of Object Inheritance & The Beginning Of A New Modularity
+  speakers:
+  - Augie Fackler
+  - Nathaniel Manista
+  event: PyCon US
+  year: 2013
+  duration_seconds: 1886
+  category: Software Design and Architecture
+  tags:
+  - inheritance
+  - composition
+  - modularity
+  - object-oriented-programming
+  url: https://www.youtube.com/watch?v=3MNVP9-hglc
+  alternative_urls:
+  - https://pyvideo.org/pycon-us-2013/the-end-of-object-inheritance-the-beginning-of.html
+- title: Clean code in Python
+  speakers:
+  - Mariano Anaya
+  event: EuroPython
+  year: 2016
+  duration_seconds: 1304
+  category: Testing and Code Quality
+  tags:
+  - clean-code
+  - readability
+  - code-quality
+  url: https://www.youtube.com/watch?v=7ADbOHW1dTA
+  alternative_urls:
+  - https://pyvideo.org/europython-2016/clean-code-in-python.html
+- title: Testing in Layers
+  speakers:
+  - Alex Martelli
+  event: PyCon Italia
+  year: 2017
+  duration_seconds: 3318
+  category: Testing and Code Quality
+  tags:
+  - testing
+  - unit-testing
+  - integration-testing
+  url: https://www.youtube.com/watch?v=DSUcbPWdjRU
+  alternative_urls: []
+- title: Secrets of a WSGI master.
+  speakers:
+  - Graham Dumpleton
+  event: PyCon AU
+  year: 2017
+  duration_seconds: 1899
+  category: Web Development
+  tags:
+  - wsgi
+  - mod-wsgi
+  - web-servers
+  url: https://www.youtube.com/watch?v=H6Q3l11fjU0
+  alternative_urls: []

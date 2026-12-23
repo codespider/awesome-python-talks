@@ -11,6 +11,7 @@ Sets out a short, lightweight process for proposing, correcting and reporting ta
 - inclusion criteria: high-quality technical Python presentations, preferring original or official recordings
 - how to add or correct a talk by editing `data/talks.yaml`
 - the talk schema, with one complete YAML example
+- the allowed categories and the classification principles defined in `curated-dataset`
 - how to report a broken link
 - a policy rejecting promotional spam and duplicate submissions
 
@@ -21,6 +22,10 @@ Sets out a short, lightweight process for proposing, correcting and reporting ta
 #### Scenario: Spam and duplicates
 - **WHEN** a submission is promotional or duplicates an existing talk
 - **THEN** CONTRIBUTING.md states it will not be accepted
+
+#### Scenario: Contributor classifies a keynote
+- **WHEN** a contributor adds a keynote about testing
+- **THEN** CONTRIBUTING.md tells them to use the Testing & Code Quality category with a `keynote` tag, and not to change the official title
 
 ### Requirement: Documented commands are the real commands
 CONTRIBUTING.md SHALL document:

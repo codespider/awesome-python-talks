@@ -19,19 +19,14 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-CATEGORIES = (
-    "Python Fundamentals and Idioms",
-    "Python Internals",
+CATEGORIES = (  # display order; categories are subjects, presentation formats are tags
+    "Python Language & Idioms",
     "Advanced Python",
-    "Software Design and Architecture",
-    "Concurrency and Parallelism",
-    "Performance Engineering",
-    "Testing and Code Quality",
-    "Web Development",
-    "Data Engineering and Data Science",
-    "Packaging and Deployment",
-    "Engineering Practices",
-    "Keynotes",
+    "Software Design & Architecture",
+    "Testing & Code Quality",
+    "Data Science & Databases",
+    "Packaging & Deployment",
+    "Python in Production",
 )
 RESOURCE_TYPES = ("article", "book", "documentation", "repository", "curated-list", "discussion")
 

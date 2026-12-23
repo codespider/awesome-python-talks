@@ -76,7 +76,7 @@
   event: SciPy
   year: 2017
   duration_seconds: 7502
-  category: Data Engineering and Data Science
+  category: Data Science & Databases
   tags:
   - statistics
   - tutorial
@@ -88,7 +88,7 @@
   event: PyCon US
   year: 2015
   duration_seconds: 8697
-  category: Data Engineering and Data Science
+  category: Data Science & Databases
   tags:
   - pandas
   - dataframes
@@ -101,78 +101,12 @@
   event: PyData Seattle
   year: 2015
   duration_seconds: 2168
-  category: Data Engineering and Data Science
+  category: Data Science & Databases
   tags:
   - redis
   - databases
   - sponsor-talk
   url: https://www.youtube.com/watch?v=jTTlBc2-T9Q
-  alternative_urls: []
-- title: Deleting Code Is Hard And You Should Do It
-  speakers:
-  - Jack Diederich
-  event: PyOhio
-  year: 2012
-  duration_seconds: 2256
-  category: Engineering Practices
-  tags:
-  - maintenance
-  - refactoring
-  - simplicity
-  url: https://www.youtube.com/watch?v=Ajln82vwycs
-  alternative_urls: []
-- title: How To Shut Down Tolkien
-  speakers:
-  - Brandon Rhodes
-  event: PyGotham
-  year: 2014
-  duration_seconds: 2561
-  category: Engineering Practices
-  tags:
-  - code-review
-  - feedback
-  - collaboration
-  url: https://www.youtube.com/watch?v=qVlqBxpCG24
-  alternative_urls: []
-- title: 'OpenERP: 100% pythonic way for business management'
-  speakers:
-  - Davide Corio
-  event: EuroPython
-  year: 2011
-  duration_seconds: 3017
-  category: Engineering Practices
-  tags:
-  - case-study
-  - erp
-  - openerp
-  url: https://www.youtube.com/watch?v=b70_GgWpH40
-  alternative_urls:
-  - https://pyvideo.org/europython-2011/openerp-100-pythonic-way-for-business-managemen.html
-- title: 'Spotify and Python: love at first sight'
-  speakers:
-  - Jon Åslund
-  event: EuroPython
-  year: 2011
-  duration_seconds: 1949
-  category: Engineering Practices
-  tags:
-  - case-study
-  - spotify
-  url: https://www.youtube.com/watch?v=GZ9DzDJCe90
-  alternative_urls:
-  - https://pyvideo.org/europython-2011/spotify-and-python-love-at-first-sight.html
-- title: What Makes Python Awesome
-  speakers:
-  - Raymond Hettinger
-  event: PyCon US
-  year: 2013
-  duration_seconds: 2576
-  category: Keynotes
-  tags:
-  - keynote
-  - language-design
-  - python-philosophy
-  url: https://www.youtube.com/watch?v=NfngrdLv9ZQ
   alternative_urls: []
 - title: 5 ways to deploy your Python web app in 2017
   speakers:
@@ -180,7 +114,7 @@
   event: PyCon US
   year: 2017
   duration_seconds: 1677
-  category: Packaging and Deployment
+  category: Packaging & Deployment
   tags:
   - deployment
   - heroku
@@ -195,12 +129,25 @@
   event: PyCon US
   year: 2017
   duration_seconds: 2003
-  category: Packaging and Deployment
+  category: Packaging & Deployment
   tags:
   - keynote
   - kubernetes
   - containers
   url: https://www.youtube.com/watch?v=u_iAXzy3xBA
+  alternative_urls: []
+- title: Secrets of a WSGI master.
+  speakers:
+  - Graham Dumpleton
+  event: PyCon AU
+  year: 2017
+  duration_seconds: 1899
+  category: Packaging & Deployment
+  tags:
+  - wsgi
+  - mod-wsgi
+  - web-servers
+  url: https://www.youtube.com/watch?v=H6Q3l11fjU0
   alternative_urls: []
 - title: Share Your Code! Python Packaging Without Complication
   speakers:
@@ -208,7 +155,7 @@
   event: PyCon US
   year: 2017
   duration_seconds: 1762
-  category: Packaging and Deployment
+  category: Packaging & Deployment
   tags:
   - packaging
   - pypi
@@ -221,7 +168,7 @@
   event: PyCon US
   year: 2016
   duration_seconds: 2707
-  category: Packaging and Deployment
+  category: Packaging & Deployment
   tags:
   - distribution
   - packaging
@@ -234,7 +181,7 @@
   event: JetBrains webinar
   year: null
   duration_seconds: 4396
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - pythonic-code
@@ -247,7 +194,7 @@
   event: PyCon Canada
   year: 2012
   duration_seconds: 2816
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - python-philosophy
   - readability
@@ -259,7 +206,7 @@
   event: PyCon AU
   year: 2017
   duration_seconds: 1748
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - comprehensions
   - readability
@@ -271,7 +218,7 @@
   event: PyCon Russia
   year: 2017
   duration_seconds: 2620
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - magic-methods
@@ -285,7 +232,7 @@
   event: PyCon UK
   year: 2016
   duration_seconds: 1645
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - pythonic-code
@@ -298,7 +245,7 @@
   event: PyCon Italia
   year: 2015
   duration_seconds: 1538
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - pythonic-code
@@ -310,7 +257,7 @@
   event: PyCon AU
   year: 2015
   duration_seconds: 2783
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - pythonic-code
@@ -323,7 +270,7 @@
   event: PyCon US
   year: 2017
   duration_seconds: 1758
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - legacy-code
@@ -336,7 +283,7 @@
   event: EuroPython
   year: 2015
   duration_seconds: 1652
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - idioms
   - pythonic-code
@@ -349,7 +296,7 @@
   event: Philadelphia Python Users Group
   year: 2015
   duration_seconds: 4134
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - tips-and-tricks
   - collections
@@ -363,20 +310,60 @@
   event: PyCon US
   year: 2013
   duration_seconds: 1817
-  category: Python Fundamentals and Idioms
+  category: Python Language & Idioms
   tags:
   - naming
   - duck-typing
   - readability
   url: https://www.youtube.com/watch?v=YklKUuDpX5c
   alternative_urls: []
+- title: What Makes Python Awesome
+  speakers:
+  - Raymond Hettinger
+  event: PyCon US
+  year: 2013
+  duration_seconds: 2576
+  category: Python Language & Idioms
+  tags:
+  - keynote
+  - language-design
+  - python-philosophy
+  url: https://www.youtube.com/watch?v=NfngrdLv9ZQ
+  alternative_urls: []
+- title: 'OpenERP: 100% pythonic way for business management'
+  speakers:
+  - Davide Corio
+  event: EuroPython
+  year: 2011
+  duration_seconds: 3017
+  category: Python in Production
+  tags:
+  - case-study
+  - erp
+  - openerp
+  url: https://www.youtube.com/watch?v=b70_GgWpH40
+  alternative_urls:
+  - https://pyvideo.org/europython-2011/openerp-100-pythonic-way-for-business-managemen.html
+- title: 'Spotify and Python: love at first sight'
+  speakers:
+  - Jon Åslund
+  event: EuroPython
+  year: 2011
+  duration_seconds: 1949
+  category: Python in Production
+  tags:
+  - case-study
+  - spotify
+  url: https://www.youtube.com/watch?v=GZ9DzDJCe90
+  alternative_urls:
+  - https://pyvideo.org/europython-2011/spotify-and-python-love-at-first-sight.html
 - title: Designing a Pythonic Interface
   speakers:
   - Honza Král
   event: EuroPython
   year: 2016
   duration_seconds: 2328
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - api-design
   - elasticsearch
@@ -388,7 +375,7 @@
   event: Chennaipy meetup
   year: 2015
   duration_seconds: 1683
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - object-oriented-programming
   - duck-typing
@@ -401,7 +388,7 @@
   event: PyOhio
   year: 2012
   duration_seconds: 4070
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - design-patterns
   - refactoring
@@ -413,7 +400,7 @@
   event: PyCon US
   year: 2012
   duration_seconds: 1649
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - classes
   - simplicity
@@ -426,7 +413,7 @@
   event: PyOhio
   year: 2014
   duration_seconds: 2993
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - clean-architecture
   - refactoring
@@ -441,7 +428,7 @@
   event: PyCon US
   year: 2013
   duration_seconds: 1886
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - inheritance
   - composition
@@ -456,7 +443,7 @@
   event: EuroPython
   year: 2016
   duration_seconds: 1304
-  category: Testing and Code Quality
+  category: Testing & Code Quality
   tags:
   - clean-code
   - readability
@@ -464,29 +451,42 @@
   url: https://www.youtube.com/watch?v=7ADbOHW1dTA
   alternative_urls:
   - https://pyvideo.org/europython-2016/clean-code-in-python.html
+- title: Deleting Code Is Hard And You Should Do It
+  speakers:
+  - Jack Diederich
+  event: PyOhio
+  year: 2012
+  duration_seconds: 2256
+  category: Testing & Code Quality
+  tags:
+  - maintenance
+  - refactoring
+  - simplicity
+  url: https://www.youtube.com/watch?v=Ajln82vwycs
+  alternative_urls: []
+- title: How To Shut Down Tolkien
+  speakers:
+  - Brandon Rhodes
+  event: PyGotham
+  year: 2014
+  duration_seconds: 2561
+  category: Testing & Code Quality
+  tags:
+  - code-review
+  - feedback
+  - collaboration
+  url: https://www.youtube.com/watch?v=qVlqBxpCG24
+  alternative_urls: []
 - title: Testing in Layers
   speakers:
   - Alex Martelli
   event: PyCon Italia
   year: 2017
   duration_seconds: 3318
-  category: Testing and Code Quality
+  category: Testing & Code Quality
   tags:
   - testing
   - unit-testing
   - integration-testing
   url: https://www.youtube.com/watch?v=DSUcbPWdjRU
-  alternative_urls: []
-- title: Secrets of a WSGI master.
-  speakers:
-  - Graham Dumpleton
-  event: PyCon AU
-  year: 2017
-  duration_seconds: 1899
-  category: Web Development
-  tags:
-  - wsgi
-  - mod-wsgi
-  - web-servers
-  url: https://www.youtube.com/watch?v=H6Q3l11fjU0
   alternative_urls: []

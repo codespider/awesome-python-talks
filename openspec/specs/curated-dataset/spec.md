@@ -107,22 +107,35 @@ A talk's `url` SHALL be the most authoritative recording that is not known to be
 - **THEN** the YouTube URL is `url`, and the pyvideo URL is in `alternative_urls`
 
 ### Requirement: Controlled taxonomy
-Each talk SHALL have exactly one `category`, drawn from: Python Fundamentals and Idioms, Python Internals, Advanced Python, Software Design and Architecture, Concurrency and Parallelism, Performance Engineering, Testing and Code Quality, Web Development, Data Engineering and Data Science, Packaging and Deployment, Engineering Practices, Keynotes. A category with no talks SHALL NOT be used. The report SHALL show the count for each category.
+Each talk SHALL have exactly one `category`, drawn from this list, in this order:
+1. Python Language & Idioms
+2. Advanced Python
+3. Software Design & Architecture
+4. Testing & Code Quality
+5. Data Science & Databases
+6. Packaging & Deployment
+7. Python in Production
+
+Category values in the YAML SHALL be plain text with no emojis. A category with no talks SHALL NOT be used. The report SHALL show the count for each category.
 
 #### Scenario: Topic beats format
-- **WHEN** a keynote is mainly about one technical topic covered by another category
-- **THEN** it is placed in that topic category with a `keynote` tag, and `Keynotes` is used only for general or cross-cutting keynotes
+- **WHEN** a keynote is mainly about one technical topic
+- **THEN** it is placed in that topic's category with a `keynote` tag. There is no format category.
 
 #### Scenario: Category outside the list rejected
-- **WHEN** validation finds a category not in the allowed list
+- **WHEN** validation finds a category not in the allowed list, such as `Keynotes`
 - **THEN** validation fails and names the offending entry
 
 ### Requirement: Tag conventions
-Tags SHALL be lowercase kebab-case strings, unique within an entry, and SHALL describe the topic rather than repeat the category.
+Tags SHALL be lowercase kebab-case strings, unique within an entry. They SHALL describe the topic rather than repeat the category. Presentation formats SHALL be expressed only as tags, for example `keynote`, `tutorial`, `workshop`, `webinar`, `lightning-talk` and `meetup`, never as a category or a separate field.
 
 #### Scenario: Well-formed tags
 - **WHEN** a talk on class decorators is tagged
 - **THEN** its tags look like `decorators`, `metaprogramming`, not `Decorators` or `advanced-python`
+
+#### Scenario: Format as a tag
+- **WHEN** a talk is a tutorial session
+- **THEN** it carries a `tutorial` tag and its category reflects its subject
 
 ### Requirement: Datasets are valid and internally consistent
 All three files SHALL parse as YAML and match their schemas. No URL SHALL appear more than once across `talks.yaml` and `resources.yaml`, counting `url` and `alternative_urls`, or more than once as a `url` in `excluded.yaml`. No URL in `excluded.yaml` SHALL also appear in `talks.yaml` or `resources.yaml`. Every URL SHALL be absolute `https`/`http`. Talks SHALL be sorted by category, then title. Resources SHALL be sorted by type, then title. Exclusions SHALL be sorted by URL.
@@ -138,3 +151,24 @@ All three files SHALL parse as YAML and match their schemas. No URL SHALL appear
 #### Scenario: Clean run
 - **WHEN** the consistency check runs on the final datasets
 - **THEN** it reports zero errors
+
+### Requirement: Classification principles
+Categories SHALL represent technical subject matter. Each talk SHALL have one primary category, chosen by its primary subject, and SHALL NOT be duplicated across categories. Multiple descriptive tags are allowed.
+
+#### Scenario: No duplicate classification
+- **WHEN** a talk fits two subjects
+- **THEN** it appears once, under its primary subject, with tags for the secondary subject
+
+### Requirement: Taxonomy growth
+Generic catch-all categories SHALL NOT be created. A new category SHALL be introduced only when the collection's content justifies it, and SHALL NOT be left empty.
+
+#### Scenario: Catch-all rejected
+- **WHEN** a contributor proposes a category such as "Miscellaneous" or "Engineering Practices" for talks that fit existing subjects
+- **THEN** the talks are classified under their subjects instead and no category is added
+
+### Requirement: Titles preserved on reclassification
+An official talk title SHALL NOT be changed because of classification, for example by removing "Keynote" from it.
+
+#### Scenario: Keynote title preserved
+- **WHEN** a talk titled "Keynote: Kubernetes for Pythonistas" is classified under Packaging & Deployment
+- **THEN** its title still begins with "Keynote:" and it keeps its `keynote` tag

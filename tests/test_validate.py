@@ -66,6 +66,21 @@ def test_bad_category(good):
     assert any("category 'Misc'" in e for e in validate(good))
 
 
+@pytest.mark.parametrize(
+    "removed",
+    ["Keynotes", "Web Development", "Engineering Practices", "Python Fundamentals and Idioms", "Python Internals"],
+)
+def test_removed_categories_are_rejected(good, removed):
+    good["talks"][0]["category"] = removed
+    assert any(f"category {removed!r}" in e for e in validate(good))
+
+
+def test_category_values_are_plain_text():
+    from validate_data import CATEGORIES
+
+    assert all(c.isascii() for c in CATEGORIES)  # icons belong to the README generator, not the data
+
+
 def test_dangling_replaced_by(good):
     good["excluded"][0]["replaced_by"] = "https://nowhere.example.com/"
     assert any("replaced_by" in e and "not in talks.yaml or resources.yaml" in e for e in validate(good))
@@ -91,6 +106,12 @@ def test_bad_tag(good):
     errs = validate(good)
     assert any("not lowercase kebab-case" in e for e in errs)
     assert any("repeats the category" in e for e in errs)
+
+
+def test_tag_repeating_an_ampersand_category_is_rejected(good):
+    good["talks"][0]["category"] = "Testing & Code Quality"
+    good["talks"][0]["tags"] = ["testing-code-quality"]
+    assert any("repeats the category" in e for e in validate(good))
 
 
 def test_unsorted(good):

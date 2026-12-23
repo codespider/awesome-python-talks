@@ -26,7 +26,7 @@ Example entry:
   event: PyCon US
   year: 2012
   duration_seconds: 1649
-  category: Software Design and Architecture
+  category: Software Design & Architecture
   tags:
   - classes
   - simplicity
@@ -46,9 +46,16 @@ Example entry:
 | `url` | The primary recording, preferably the official one. |
 | `alternative_urls` | Other legitimate copies of the same recording. |
 
-Categories: Python Fundamentals and Idioms, Python Internals, Advanced Python, Software Design and Architecture, Concurrency and Parallelism, Performance Engineering, Testing and Code Quality, Web Development, Data Engineering and Data Science, Packaging and Deployment, Engineering Practices, Keynotes. File a keynote under its topic when it has one clear topic, and add the `keynote` tag.
+Categories, in README order: Python Language & Idioms, Advanced Python, Software Design & Architecture, Testing & Code Quality, Data Science & Databases, Packaging & Deployment, Python in Production. Use the names exactly as written, without emojis. The README adds the icons.
 
 Resources in `data/resources.yaml` use `title`, `type` (one of `article`, `book`, `documentation`, `repository`, `curated-list`, `discussion`), `authors`, `tags` and `url`. Give GitHub projects an `owner/repo` title.
+
+### Choosing a category
+
+- Categories describe the **technical subject** of a talk. Formats such as keynote, tutorial, workshop, webinar, lightning talk or meetup talk go in `tags` (`keynote`, `tutorial`, `workshop`, `webinar`, `lightning-talk`, `meetup`).
+- Give each talk **exactly one** category: its primary subject. Do not list a talk twice. Use tags for secondary topics.
+- Keep the official title as published. For example, a keynote about testing goes under Testing & Code Quality with a `keynote` tag, and "Keynote:" stays in its title.
+- There are no catch-all categories. Propose a new category only when several talks share a subject that no existing category covers. Categories are never left empty.
 
 ## Checks and README
 

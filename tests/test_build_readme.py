@@ -42,9 +42,25 @@ def write_data(tmp_path, talks, resources=(), excluded=()):
 
 
 def section(md, heading):
-    """Body of a '## heading' section up to the next '## ' heading."""
-    m = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", md, flags=re.M | re.S)
+    """Body of a '## heading' section (heading text optionally preceded by an icon) up to the next '## ' heading."""
+    m = re.search(rf"^## (?:\S+ )?{re.escape(heading)}\n(.*?)(?=^## |\Z)", md, flags=re.M | re.S)
     return m.group(1) if m else None
+
+
+def headings(md, level="##"):
+    return re.findall(rf"^{level} (.+)$", md, flags=re.M)
+
+
+def internal_link_problems(md, root=None):
+    """In-page anchors that match no heading, and relative paths that do not exist (if root is given)."""
+    anchors = [github_anchor(h) for h in re.findall(r"^#{1,6} (.+)$", md, flags=re.M)]
+    problems = [f"duplicate anchor {a}" for a in set(anchors) if anchors.count(a) > 1]
+    problems += [f"#{a}" for a in re.findall(r"\]\(#([^)]+)\)", md) if a not in anchors]
+    if root is not None:
+        for target in re.findall(r"\]\((?!#|https?://)([^)\s]+)(?: \"[^\"]*\")?\)", md):  # optional "title"
+            if not (root / target).exists():
+                problems.append(target)
+    return problems
 
 
 def table_rows(md, heading):
@@ -76,36 +92,66 @@ def test_escaped_title_keeps_table_shape_and_link():
     assert r"[Pipes \| and \[brackets\]](https://example.com/a_%28b%29)" in row
 
 
-def test_github_anchor_for_every_category():
+@pytest.mark.parametrize(
+    "heading, anchor",
+    [
+        ("\U0001f4ca Data Science & Databases", "-data-science--databases"),  # emoji + ampersand
+        ("\U0001f3d7\ufe0f Software Design & Architecture", "-software-design--architecture"),  # variation selector
+        ("\u26a1 Advanced Python", "-advanced-python"),
+        ("\U0001f4da Additional Resources", "-additional-resources"),
+        ("The Story Behind This Collection", "the-story-behind-this-collection"),
+        ("Books and Articles", "books-and-articles"),
+        ("A Python \u00c6sthetic", "a-python-\u00e6sthetic"),  # non-ASCII letters are kept, as on GitHub
+    ],
+)
+def test_github_anchor_rules(heading, anchor):
+    assert github_anchor(heading) == anchor
+
+
+def test_every_registered_category_has_an_icon_and_a_valid_anchor():
+    assert set(build_readme.CATEGORY_EMOJI) == set(CATEGORIES)
     for category in CATEGORIES:
-        anchor = github_anchor(category)
-        assert re.fullmatch(r"[a-z0-9-]+", anchor)
-    assert github_anchor("Data Engineering and Data Science") == "data-engineering-and-data-science"
-    assert github_anchor("Additional Resources") == "additional-resources"
+        heading = build_readme.category_heading(category)
+        assert heading == f"{build_readme.CATEGORY_EMOJI[category]} {category}"
+        assert re.fullmatch(r"-[a-z0-9-]+", github_anchor(heading))
+
+
+def test_missing_category_icon_falls_back_to_plain_heading(monkeypatch):
+    monkeypatch.delitem(build_readme.CATEGORY_EMOJI, "Advanced Python")
+    md = render([talk("A")], [])
+    assert "Advanced Python" in headings(md)
+    assert "- [Advanced Python](#advanced-python) (1)" in md
+    assert internal_link_problems(md) == []
 
 
 # --- structure ----------------------------------------------------------------------------
 
 
 def test_render_is_deterministic():
-    talks = [talk("B Talk"), talk("A Talk", category="Keynotes")]
+    talks = [talk("B Talk"), talk("A Talk", category="Python in Production")]
     assert render(talks, []) == render(list(reversed(talks)), [])
 
 
 def test_categories_follow_taxonomy_order_and_empty_ones_are_omitted():
-    md = render([talk("K", category="Keynotes"), talk("F", category="Python Fundamentals and Idioms")], [])
-    headings = re.findall(r"^## (.+)$", md, flags=re.M)
-    assert headings.index("Python Fundamentals and Idioms") < headings.index("Keynotes")
-    assert "Python Internals" not in headings and "Advanced Python" not in headings
-    assert "#python-internals" not in md
+    md = render([talk("P", category="Python in Production"), talk("L", category="Python Language & Idioms")], [])
+    found = headings(md)
+    assert found.index("\U0001f40d Python Language & Idioms") < found.index("\U0001f3e2 Python in Production")
+    assert not any(h.endswith("Advanced Python") for h in found)
+    assert "#-advanced-python" not in md
 
 
 def test_contents_anchors_resolve_to_rendered_headings():
-    md = render([talk("A"), talk("B", category="Web Development")], [resource("R", "curated-list", "https://x.example.com")])
-    headings = {github_anchor(h) for h in re.findall(r"^#{2,3} (.+)$", md, flags=re.M)}
+    md = render(
+        [talk("A"), talk("B", category="Testing & Code Quality")],
+        [resource("R", "curated-list", "https://x.example.com"), resource("S", "book", "https://s.example.com")],
+    )
     anchors = re.findall(r"\]\(#([^)]+)\)", section(md, "Contents"))
-    assert anchors and all(a in headings for a in anchors)
-    assert "- [Advanced Python](#advanced-python) (1)" in md
+    assert len(anchors) == 7 and internal_link_problems(md) == []
+    assert "- [\u26a1 Advanced Python](#-advanced-python) (1)" in md
+    assert "- [\U0001f9ea Testing & Code Quality](#-testing--code-quality) (1)" in md
+    assert "- [\U0001f4da Additional Resources](#-additional-resources)" in md
+    assert "- [\U0001f517 Related Collections](#-related-collections)" in md
+    assert "- [The Story Behind This Collection](#the-story-behind-this-collection)" in md
 
 
 def test_sorting_year_descending_title_then_unknown_last():
@@ -162,45 +208,80 @@ def test_resources_grouped_with_attribution_and_collections_note():
     assert "### Other Resources" in additional and "owner/tool" in additional
     related = section(md, "Related Collections")
     assert "other/list" in related and "not affiliated" in related
-    assert md.index("## Advanced Python") < md.index("## Additional Resources")
+    assert md.index("## \u26a1 Advanced Python") < md.index("## \U0001f4da Additional Resources")
 
 
 def test_resource_sections_omitted_when_empty():
     md = render([talk("A")], [])
-    assert "## Additional Resources" not in md and "## Related Collections" not in md
-    assert "#additional-resources" not in md
+    assert section(md, "Additional Resources") is None and section(md, "Related Collections") is None
+    assert "additional-resources" not in md and "related-collections" not in md
+
+
+EMOJI = re.compile(r"[\u2600-\u27bf\U0001F300-\U0001FAFF\ufe0f]")
 
 
 def test_fixed_sections_and_restraint():
-    md = render([talk("A")], [])
-    headings = re.findall(r"^## (.+)$", md, flags=re.M)
-    assert headings[-3:] == ["Origins", "Contributing", "License"]
-    assert "(archive/2017/parse_video_links.ipynb)" in section(md, "Origins")
+    md = render(
+        [talk("A")], [resource("B", "book", "https://b.example.com"), resource("L", "curated-list", "https://l.example.com")]
+    )
+    assert headings(md)[-3:] == ["The Story Behind This Collection", "Contributing", "License"]
+    assert "Origins" not in md
+    assert section(md, "The Story Behind This Collection").strip() == build_readme.STORY
+    assert "[original Jupyter notebook](archive/2017/parse_video_links.ipynb)" in build_readme.STORY
     assert "(CONTRIBUTING.md)" in section(md, "Contributing")
     license_text = section(md, "License")
     assert "(LICENSE)" in license_text and "(LICENSE-CC-BY-4.0)" in license_text and "not covered" in license_text
-    assert not re.search(r"[\U0001F300-\U0001FAFF]", md)  # no emoji
     assert not re.search(r"\b20\d\d-\d\d-\d\d\b", md)  # no timestamps
     assert md.endswith("\n") and not md.endswith("\n\n") and "\r" not in md
 
 
-def test_single_ci_badge_directly_below_title():
-    md = render([talk("A")], [])
+def test_emojis_only_on_headings_and_contents_entries():
+    md = render([talk("A"), talk("B", category="Python in Production")], [resource("B", "book", "https://b.example.com")])
+    for line in md.splitlines():
+        if EMOJI.search(line):
+            assert line.startswith("## ") or re.match(r"- \[[^\]]+\]\(#", line), line
+    assert "## \U0001f4da Additional Resources" in md
+    for plain in ("Contents", "The Story Behind This Collection", "Contributing", "License"):
+        assert plain in headings(md)  # exact heading text: no icon
+
+
+def test_head_banner_badge_introduction_then_stats():
+    talks = [talk("A")]
+    md = render(talks, [])
     workflow = "https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml"
-    lines = md.splitlines()
-    title = lines.index("# Awesome Python Talks")
-    assert lines[title + 1] == ""
-    assert lines[title + 2] == f"[![CI]({workflow}/badge.svg?branch=master)]({workflow})"
-    assert lines[title + 3] == ""
-    assert re.findall(r"!\[", md) == ["!["]  # exactly one image in the whole README
+    blocks = md.split("\n\n")
+    assert blocks[0] == build_readme.GENERATED_NOTE
+    assert blocks[1] == (
+        '# ![Awesome Python Talks](assets/banner.png "A speaker presenting the Python logo to a conference audience")'
+    )
+    assert blocks[2] == f"[![CI]({workflow}/badge.svg?branch=master)]({workflow})"
+    assert blocks[3] == build_readme.INTRODUCTION
+    assert blocks[4] == stats(talks, [])
+    assert blocks[5].startswith("## Contents")
+    assert re.findall(r"^# .*$", md, flags=re.M) == [blocks[1]]  # the banner is the only H1; no duplicate title
+    assert re.findall(r"!\[", md) == ["![", "!["]  # exactly two images: banner, then the CI badge
     assert "shields.io" not in md and "badgen" not in md
+
+
+def test_owner_supplied_editorial_text_is_verbatim():
+    assert build_readme.INTRODUCTION == (
+        "A personal collection of Python talks, conference presentations and tutorials I've gathered over the years, "
+        "covering everything from Python idioms and internals to software architecture and engineering practices."
+    )
+    paragraphs = build_readme.STORY.split("\n\n")
+    assert paragraphs[0].startswith("Back in 2017, I had accumulated dozens of Python talks in my Chrome bookmarks.")
+    assert paragraphs[1] == "A few lines of Python and BeautifulSoup later, this repository was born."
+    assert paragraphs[2].startswith("Nine years later, while revisiting some of my old projects,")
+    assert (
+        paragraphs[3] == "The [original Jupyter notebook](archive/2017/parse_video_links.ipynb) is preserved in the repository."
+    )
 
 
 # --- statistics -----------------------------------------------------------------------------
 
 
 def test_stats_follow_the_data():
-    talks = [talk("A", 2009), talk("B", 2019, category="Keynotes"), talk("C", None)]
+    talks = [talk("A", 2009), talk("B", 2019, category="Python in Production"), talk("C", None)]
     assert stats(talks, [resource("R", "book", "https://r.example.com")]) == (
         "3 talks in 2 categories, presented between 2009 and 2019, plus 1 supplementary resource."
     )
@@ -266,6 +347,24 @@ def test_generation_reads_only_data(tmp_path, monkeypatch):
 
 def test_committed_readme_is_current():
     assert main(["--check"]) == 0
+
+
+def test_committed_readme_internal_links_resolve():
+    from validate_data import ROOT
+
+    md = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert internal_link_problems(md, root=ROOT) == []
+    assert re.findall(r"\]\(#", md)  # there are in-page links to check
+
+
+def test_banner_is_a_2048_by_512_png():
+    import struct
+
+    from validate_data import ROOT
+
+    data = (ROOT / build_readme.BANNER_PATH).read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    assert struct.unpack(">II", data[16:24]) == (2048, 512)
 
 
 def test_contributing_example_entry_is_valid():

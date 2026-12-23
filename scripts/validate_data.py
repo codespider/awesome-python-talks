@@ -43,11 +43,35 @@ TAG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 URL_RE = re.compile(r"^https?://[^\s/]+\.[^\s]+$")
 
 
+class DataError(ValueError):
+    """The input data is unusable (as opposed to a programming error, which is never caught)."""
+
+
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def _parse_yaml(path: Path):
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as e:
+        where = _display_path(path)
+        mark = getattr(e, "problem_mark", None)
+        if mark is not None:
+            where += f":{mark.line + 1}:{mark.column + 1}"
+        problem = getattr(e, "problem", None) or str(e)
+        raise DataError(f"{where}: invalid YAML: {problem}") from None
+
+
 def load_data(data_dir: Path = DATA) -> dict[str, list]:
+    """Parse the data files. Raises DataError if a file is not valid YAML."""
     out = {}
     for name in ("talks", "resources", "excluded"):
         path = data_dir / f"{name}.yaml"
-        out[name] = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+        out[name] = _parse_yaml(path) if path.exists() else None
     return out
 
 
@@ -245,8 +269,13 @@ def validate(data: dict[str, list]) -> list[str]:
     return errors or validate_consistency(data)
 
 
-def main(argv: list[str]) -> int:
-    data = load_data()
+def main(argv: list[str], data_dir: Path = DATA) -> int:
+    try:
+        data = load_data(data_dir)
+    except DataError as e:
+        print("ERROR:", e)
+        print("1 errors")
+        return 1
     errors = validate(data)
     if not errors:
         print(f"talks={len(data['talks'])} resources={len(data['resources'])} excluded={len(data['excluded'])}")

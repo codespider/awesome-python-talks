@@ -156,3 +156,31 @@ def test_real_dataset_reconciles():
     assert errors == []
     assert len(rows) == len(bookmarks)
     assert all(r["outcome"] != "unaccounted" for r in rows)
+
+
+BROKEN_TALKS = "- title: A\n  url: x: y\n"  # line 2, column 9: "mapping values are not allowed here"
+
+
+def broken_data_dir(tmp_path):
+    (tmp_path / "talks.yaml").write_text(BROKEN_TALKS, encoding="utf-8")
+    (tmp_path / "resources.yaml").write_text("[]\n", encoding="utf-8")
+    (tmp_path / "excluded.yaml").write_text("[]\n", encoding="utf-8")
+    return tmp_path
+
+
+def test_invalid_yaml_is_reported_with_file_line_and_column(tmp_path, capsys):
+    assert main([], data_dir=broken_data_dir(tmp_path)) == 1
+    out = capsys.readouterr().out
+    assert "ERROR: " in out and "talks.yaml:2:9: invalid YAML: mapping values are not allowed here" in out
+    assert "Traceback" not in out
+
+
+def test_programming_errors_are_not_reported_as_data_errors(monkeypatch):
+    import validate_data
+
+    def boom(data):
+        raise TypeError("bug")
+
+    monkeypatch.setattr(validate_data, "validate", boom)
+    with pytest.raises(TypeError):
+        main([])

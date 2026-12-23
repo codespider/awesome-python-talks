@@ -55,14 +55,26 @@ Resources in `data/resources.yaml` use `title`, `type` (one of `article`, `book`
 You need [uv](https://docs.astral.sh/uv/). It installs the locked dependencies automatically. From the repository root:
 
 ```sh
-uv run pytest                                      # unit tests (offline)
-uv run ruff check scripts tests                    # lint
-uv run python scripts/validate_data.py             # schema, duplicates, exclusions (offline)
-uv run python scripts/build_readme.py              # regenerate README.md (offline)
-uv run python scripts/build_readme.py --check      # fails if README.md is out of date
+uv run ruff check .                                           # lint
+uv run ruff format --check .                                  # formatting (fix with: uv run ruff format .)
+uv run pytest -q                                              # unit tests (offline)
+uv run python scripts/validate_data.py                        # schema, duplicates, exclusions (offline)
+uv run python scripts/build_readme.py --check                 # fails if README.md is out of date
+uv run python scripts/validate_data.py --reconcile-bookmarks  # every 2017 bookmark is still accounted for
+uv run python scripts/build_readme.py                         # regenerate README.md (offline)
 ```
 
 Never edit `README.md` by hand. It is generated from `data/`.
+
+The reconciliation check only concerns the historical 2017 bookmarks in `archive/2017/`. New talks need no bookmark, and entries added later can be edited or removed freely. Only when you remove a talk or resource that came from those 2017 bookmarks must you add its URL to `data/excluded.yaml` with a short reason.
+
+## Continuous integration
+
+Every pull request to `master`, and every push to `master`, runs the CI workflow. It runs the first six commands above (everything except regeneration), each as a separate step, so a failure names the check. It runs offline after installing the locked dependencies, and it never changes or commits files.
+
+- **README is out of date:** run `uv run python scripts/build_readme.py` and commit the updated `README.md` together with your data change.
+- **Formatting fails:** run `uv run ruff format .` and commit the result.
+- **Why links are not checked in CI:** linked sites rate-limit, block automated requests or go down temporarily. A contribution should not fail because of someone else's site, so link checking is a separate, on-demand command (see below).
 
 ## Broken links
 

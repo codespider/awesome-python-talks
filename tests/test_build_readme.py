@@ -180,8 +180,20 @@ def test_fixed_sections_and_restraint():
     license_text = section(md, "License")
     assert "(LICENSE)" in license_text and "(LICENSE-CC-BY-4.0)" in license_text and "not covered" in license_text
     assert not re.search(r"[\U0001F300-\U0001FAFF]", md)  # no emoji
-    assert "shields.io" not in md and not re.search(r"\b20\d\d-\d\d-\d\d\b", md)  # no badges or timestamps
+    assert not re.search(r"\b20\d\d-\d\d-\d\d\b", md)  # no timestamps
     assert md.endswith("\n") and not md.endswith("\n\n") and "\r" not in md
+
+
+def test_single_ci_badge_directly_below_title():
+    md = render([talk("A")], [])
+    workflow = "https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml"
+    lines = md.splitlines()
+    title = lines.index("# Awesome Python Talks")
+    assert lines[title + 1] == ""
+    assert lines[title + 2] == f"[![CI]({workflow}/badge.svg?branch=master)]({workflow})"
+    assert lines[title + 3] == ""
+    assert re.findall(r"!\[", md) == ["!["]  # exactly one image in the whole README
+    assert "shields.io" not in md and "badgen" not in md
 
 
 # --- statistics -----------------------------------------------------------------------------
@@ -265,3 +277,25 @@ def test_contributing_example_entry_is_valid():
     assert validate_schema(data) == []
     for category in CATEGORIES:
         assert category in text
+
+
+def test_invalid_yaml_blocks_generation_with_location(tmp_path, capsys):
+    d = tmp_path / "data"
+    d.mkdir()
+    (d / "talks.yaml").write_text("- title: A\n  url: x: y\n", encoding="utf-8")
+    (d / "resources.yaml").write_text("[]\n", encoding="utf-8")
+    (d / "excluded.yaml").write_text("[]\n", encoding="utf-8")
+    readme = tmp_path / "README.md"
+    assert main([], readme=readme, data_dir=d) == 1
+    err = capsys.readouterr().err
+    assert "talks.yaml:2:9: invalid YAML" in err
+    assert not readme.exists()
+
+
+def test_programming_errors_in_rendering_are_not_swallowed(tmp_path, monkeypatch):
+    def boom(talks, resources):
+        raise ValueError("bug in render")
+
+    monkeypatch.setattr(build_readme, "render", boom)
+    with pytest.raises(ValueError, match="bug in render"):
+        main([], readme=tmp_path / "README.md")

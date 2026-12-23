@@ -2,6 +2,8 @@
 
 # Awesome Python Talks
 
+[![CI](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml)
+
 A curated collection of Python talks, conference presentations and tutorials for software engineers.
 
 37 talks in 9 categories, presented between 2007 and 2017, plus 9 supplementary resources.

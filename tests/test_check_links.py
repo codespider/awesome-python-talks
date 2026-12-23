@@ -51,7 +51,10 @@ def test_classify_ytdlp_error(message, expected):
     assert classify_ytdlp_error(message) == expected
 
 
-@pytest.mark.parametrize("code, expected", [(200, "available"), (401, "restricted"), (403, "restricted"), (404, "unverified"), (429, "temporarily_unavailable")])
+@pytest.mark.parametrize(
+    "code, expected",
+    [(200, "available"), (401, "restricted"), (403, "restricted"), (404, "unverified"), (429, "temporarily_unavailable")],
+)
 def test_classify_youtube_oembed(code, expected):
     assert classify_youtube_oembed(code) == expected
 
@@ -68,7 +71,6 @@ def test_same_resource():
 
 
 # --- mocked network: check(), check_generic(), check_youtube(), collect_urls() ------------
-
 
 
 @pytest.fixture

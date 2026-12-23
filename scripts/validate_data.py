@@ -222,8 +222,9 @@ def reconcile(data: dict[str, list], bookmarks: list[dict]) -> tuple[list[dict],
             continue
         kind, name = found[0]
         if url in first_index:
-            rows.append({"index": idx, "url": url, "outcome": "duplicate", "entry": name,
-                         "note": f"same URL as #{first_index[url]}"})
+            rows.append(
+                {"index": idx, "url": url, "outcome": "duplicate", "entry": name, "note": f"same URL as #{first_index[url]}"}
+            )
             continue
         first_index[url] = idx
         note = None

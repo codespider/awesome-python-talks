@@ -66,14 +66,20 @@ def privacy_flags() -> list[str]:
     for path in (BOOKMARKS, EXTRACTED):
         text = path.read_text(encoding="utf-8")
         for m in sorted(set(re.findall(r"list=(LL[\w-]+)", text))):
-            flags.append(f"`{path.name}`: YouTube \"Liked videos\" playlist `list={m}`. It identifies the owner's YouTube channel. **Remove before publication.**")
+            flags.append(
+                f'`{path.name}`: YouTube "Liked videos" playlist `list={m}`. It identifies the owner\'s YouTube channel. **Remove before publication.**'
+            )
         dates = re.findall(r'ADD_DATE="(\d+)"', text)
         if dates:
             when = sorted({time.strftime("%Y-%m-%d", time.gmtime(int(d))) for d in dates})
-            flags.append(f"`{path.name}`: {len(dates)} `ADD_DATE` bookmark timestamps ({', '.join(when)}). These reveal when the owner saved the links; low sensitivity, but strip them if the file is republished.")
+            flags.append(
+                f"`{path.name}`: {len(dates)} `ADD_DATE` bookmark timestamps ({', '.join(when)}). These reveal when the owner saved the links; low sensitivity, but strip them if the file is republished."
+            )
         icons = len(re.findall(r'ICON="data:', text))
         if icons:
-            flags.append(f"`{path.name}`: {icons} embedded favicon data URIs. Not personal, but bulky; drop them if the file is sanitised.")
+            flags.append(
+                f"`{path.name}`: {icons} embedded favicon data URIs. Not personal, but bulky; drop them if the file is sanitised."
+            )
     return flags
 
 
@@ -87,7 +93,10 @@ def build(offline: bool) -> str:
     talks, resources, excluded = data["talks"], data["resources"], data["excluded"]
 
     if offline:
-        results, checked_at = {u: {"status": "unverified", "evidence": "offline run"} for u in collect_urls()}, "not checked (--offline)"
+        results, checked_at = (
+            {u: {"status": "unverified", "evidence": "offline run"} for u in collect_urls()},
+            "not checked (--offline)",
+        )
     else:
         results = run_checks(collect_urls())
         checked_at = write_results(results)
@@ -102,8 +111,12 @@ def build(offline: bool) -> str:
     duplicate_entries = sum(n - 1 for n in entry_hits.values() if n > 1)
 
     current_urls = [t["url"] for t in talks] + [u for t in talks for u in t["alternative_urls"]] + [r["url"] for r in resources]
-    working = [u for u in current_urls if results.get(u, {}).get("status") in WORKING or
-               (results.get(u, {}).get("status") == "redirected" and results[u].get("final_status") == "available")]
+    working = [
+        u
+        for u in current_urls
+        if results.get(u, {}).get("status") in WORKING
+        or (results.get(u, {}).get("status") == "redirected" and results[u].get("final_status") == "available")
+    ]
     broken = {u: r for u, r in results.items() if r["status"] in BROKEN}
     shaky = {u: r for u, r in results.items() if r["status"] in {"unverified", "restricted", "temporarily_unavailable"}}
 
@@ -118,7 +131,7 @@ def build(offline: bool) -> str:
     for label, value in [
         ("Original bookmark entries (`book_marks.html`)", len(bookmarks)),
         ("Mismatches vs `extracted_links.html`", len(mismatches)),
-        ("Unique raw URLs", len({b['raw_url'] for b in bookmarks})),
+        ("Unique raw URLs", len({b["raw_url"] for b in bookmarks})),
         ("Unique canonical URLs", len(canonical)),
         ("Unique talks (`talks.yaml`)", len(talks)),
         ("Duplicate bookmark entries (same URL, or same talk on another platform)", duplicate_entries),
@@ -156,7 +169,9 @@ def build(offline: bool) -> str:
             w(f"- {x['url']} → {x['replaced_by']}: {md(x['reason'])}")
     promoted = [t for t in talks if t["url"] not in canonical]
     for t in promoted:
-        w(f"- *{md(t['title'])}*: primary set to the official recording {t['url']}. The bookmarked URL is kept as an alternative.")
+        w(
+            f"- *{md(t['title'])}*: primary set to the official recording {t['url']}. The bookmarked URL is kept as an alternative."
+        )
     w("\nNo removed talk was replaced; see the manual-review list.\n")
 
     w("## Missing metadata\n")
@@ -186,7 +201,9 @@ def build(offline: bool) -> str:
             w(f"- *{md(t['title'])}*: incomplete metadata (see above).")
     archive_primary = [t for t in talks if "archive.org" in t["url"]]
     for t in archive_primary:
-        w(f"- *{md(t['title'])}*: primary is the archive.org mirror of the official recording, per the URL-preference rule. Consider whether a YouTube copy is friendlier for readers.")
+        w(
+            f"- *{md(t['title'])}*: primary is the archive.org mirror of the official recording, per the URL-preference rule. Consider whether a YouTube copy is friendlier for readers."
+        )
     keynotes_elsewhere = [t for t in talks if "keynote" in t["tags"] and t["category"] != "Keynotes"]
     for t in keynotes_elsewhere:
         w(f"- *{md(t['title'])}*: keynote classified by topic as **{t['category']}**. Confirm.")

@@ -56,7 +56,10 @@ def test_clean_title(raw, expected):
             "https://github.com/jhermann/awesome-python-talks#being-pythonic",
             "https://github.com/jhermann/awesome-python-talks",
         ),
-        ("http://pyvideo.org/europython-2016/clean-code-in-python.html", "https://pyvideo.org/europython-2016/clean-code-in-python.html"),
+        (
+            "http://pyvideo.org/europython-2016/clean-code-in-python.html",
+            "https://pyvideo.org/europython-2016/clean-code-in-python.html",
+        ),
         (
             "http://python-3-patterns-idioms-test.readthedocs.io/en/latest/index.html",
             "https://python-3-patterns-idioms-test.readthedocs.io/en/latest/index.html",

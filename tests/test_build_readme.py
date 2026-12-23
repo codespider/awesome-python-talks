@@ -9,7 +9,9 @@ from build_readme import build, esc, fmt_duration, github_anchor, main, render, 
 from validate_data import CATEGORIES, load_data
 
 
-def talk(title, year=2017, category="Advanced Python", url=None, speakers=("Ada Lovelace",), duration=1500, alts=(), event="PyCon US"):
+def talk(
+    title, year=2017, category="Advanced Python", url=None, speakers=("Ada Lovelace",), duration=1500, alts=(), event="PyCon US"
+):
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return {
         "title": title,
@@ -208,7 +210,9 @@ def test_stats_line_matches_real_data():
 
 
 def test_duplicate_urls_block_generation(tmp_path):
-    d = write_data(tmp_path, [talk("One", url="https://www.youtube.com/watch?v=dup"), talk("Two", url="https://www.youtube.com/watch?v=dup")])
+    d = write_data(
+        tmp_path, [talk("One", url="https://www.youtube.com/watch?v=dup"), talk("Two", url="https://www.youtube.com/watch?v=dup")]
+    )
     with pytest.raises(ValueError, match="duplicate URL"):
         build(d)
     readme = tmp_path / "README.md"
@@ -221,7 +225,9 @@ def test_excluded_urls_are_never_rendered(tmp_path):
     d = write_data(tmp_path, [talk("Kept")], excluded=[{"url": gone, "reason": "removed", "replaced_by": None}])
     assert gone not in build(d)
     # publishing an excluded URL is rejected rather than rendered
-    d = write_data(tmp_path, [talk("Kept"), talk("Gone", url=gone)], excluded=[{"url": gone, "reason": "removed", "replaced_by": None}])
+    d = write_data(
+        tmp_path, [talk("Kept"), talk("Gone", url=gone)], excluded=[{"url": gone, "reason": "removed", "replaced_by": None}]
+    )
     with pytest.raises(ValueError, match="excluded URL"):
         build(d)
 

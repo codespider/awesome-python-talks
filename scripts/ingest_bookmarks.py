@@ -43,7 +43,7 @@ def clean_title(raw: str) -> str:
     title = _NOTIFICATION_PREFIX.sub("", title)
     for prefix in _PLATFORM_PREFIXES:
         if title.startswith(prefix):
-            title = title[len(prefix):]
+            title = title[len(prefix) :]
     for suffix in _PLATFORM_SUFFIXES:
         if title.endswith(suffix):
             title = title[: -len(suffix)]

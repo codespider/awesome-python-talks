@@ -86,7 +86,15 @@ def classify_ytdlp_error(message: str) -> str:
         return "unverified"
     if "429" in m or "too many requests" in m:
         return "temporarily_unavailable"
-    if any(s in m for s in ("has been removed", "account associated with this video has been terminated", "no longer available", "copyright claim")):
+    if any(
+        s in m
+        for s in (
+            "has been removed",
+            "account associated with this video has been terminated",
+            "no longer available",
+            "copyright claim",
+        )
+    ):
         return "removed"
     if any(s in m for s in ("video unavailable", "video is unavailable", "this video is not available")):
         return "removed"
@@ -172,7 +180,9 @@ def check_youtube(url: str) -> dict:
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=False)
-        meta = {k: info.get(k) for k in ("title", "channel", "channel_url", "uploader", "duration", "upload_date", "availability")}
+        meta = {
+            k: info.get(k) for k in ("title", "channel", "channel_url", "uploader", "duration", "upload_date", "availability")
+        }
         status = "private" if info.get("availability") == "private" else "available"
         return {"status": status, "evidence": "yt-dlp metadata", "final_url": None, "metadata": meta}
     except Exception as e:  # noqa: BLE001
@@ -191,8 +201,16 @@ def check_youtube(url: str) -> dict:
         evidence += f"; oEmbed HTTP {code}"
         if code == 200:
             meta = json.loads(body)
-            return {"status": status, "evidence": evidence, "final_url": None,
-                    "metadata": {"title": meta.get("title"), "channel": meta.get("author_name"), "channel_url": meta.get("author_url")}}
+            return {
+                "status": status,
+                "evidence": evidence,
+                "final_url": None,
+                "metadata": {
+                    "title": meta.get("title"),
+                    "channel": meta.get("author_name"),
+                    "channel_url": meta.get("author_url"),
+                },
+            }
     return {"status": status, "evidence": evidence, "final_url": None}
 
 

@@ -71,7 +71,7 @@ uv run python scripts/validate_data.py --reconcile-bookmarks  # every 2017 bookm
 uv run python scripts/build_readme.py                         # regenerate README.md (offline)
 ```
 
-Never edit `README.md` by hand. It is generated from `data/`.
+Never edit `README.md` by hand. It is generated from `data/` and `templates/README.template.md`. To change the README's wording or fixed sections, edit the template (write a literal `$` as `$$`) and regenerate.
 
 The reconciliation check only concerns the historical 2017 bookmarks in `archive/2017/`. New talks need no bookmark, and entries added later can be edited or removed freely. Only when you remove a talk or resource that came from those 2017 bookmarks must you add its URL to `data/excluded.yaml` with a short reason.
 

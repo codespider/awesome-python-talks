@@ -7,7 +7,7 @@ Generates the public README from the curated YAML dataset, the single source of 
 ## Requirements
 
 ### Requirement: Generate README from the curated dataset
-`uv run python scripts/build_readme.py` SHALL write `README.md` from `data/talks.yaml` and `data/resources.yaml`. It SHALL NOT read `archive/` or `reports/` and SHALL NOT use the network. Before rendering, it SHALL run the same schema and consistency validation as `scripts/validate_data.py`, and SHALL refuse to write output if that validation fails.
+`uv run python scripts/build_readme.py` SHALL write `README.md` from `data/talks.yaml`, `data/resources.yaml` and the README template `templates/README.template.md`. It SHALL NOT read `archive/` or `reports/` and SHALL NOT use the network. Before rendering, it SHALL run the same schema and consistency validation as `scripts/validate_data.py`, and SHALL refuse to write output if that validation fails.
 
 #### Scenario: Offline generation
 - **WHEN** the generator runs with no network access and with `archive/` and `reports/` absent
@@ -16,6 +16,10 @@ Generates the public README from the curated YAML dataset, the single source of 
 #### Scenario: Invalid data blocks generation
 - **WHEN** two talks share a URL
 - **THEN** the generator exits non-zero, names the duplicate, and leaves `README.md` unchanged
+
+#### Scenario: Template edit makes README stale
+- **WHEN** a sentence in `templates/README.template.md` changes and `README.md` is not regenerated
+- **THEN** `scripts/build_readme.py --check` exits non-zero
 
 ### Requirement: Deterministic output
 The same input data SHALL always produce byte-identical output. The output SHALL contain no timestamps, no run-specific values and no locale-dependent formatting. It SHALL use LF line endings and end with exactly one newline.
@@ -170,7 +174,7 @@ It SHALL NOT render URLs listed in `data/excluded.yaml`.
 - **THEN** every emoji in it appears on a heading line or a Contents entry
 
 ### Requirement: CI status badge
-Directly below the banner, the README SHALL show one CI status badge. The badge SHALL show the status of the `CI` workflow (`.github/workflows/ci.yml`) on the default branch, and SHALL link to that workflow's GitHub Actions page in this repository. The repository, workflow file and branch SHALL be fixed in the generator, not detected at run time, so output stays deterministic.
+Directly below the banner, the README SHALL show one CI status badge. The badge SHALL show the status of the `CI` workflow (`.github/workflows/ci.yml`) on the default branch, and SHALL link to that workflow's GitHub Actions page in this repository. The repository, workflow file and branch SHALL be fixed in the README template, not detected at run time, so output stays deterministic.
 
 #### Scenario: Badge placement and target
 - **WHEN** the README is generated
@@ -188,7 +192,7 @@ The README's only H1 SHALL be the owner-supplied banner image `assets/banner.png
 - **THEN** `assets/banner.png` exists and is a 2048 × 512 PNG
 
 ### Requirement: Owner-supplied editorial content
-The README MAY contain first-person statements only in editorial text that the repository owner has explicitly supplied and approved: the introduction paragraph and The Story Behind This Collection. That text SHALL be reproduced verbatim from fixed strings in the generator. Generated or inferred personal experiences, testimonials, endorsements and opinions SHALL NOT appear anywhere.
+The README MAY contain first-person statements only in editorial text that the repository owner has explicitly supplied and approved: the introduction paragraph and The Story Behind This Collection. That text SHALL be reproduced verbatim from the README template. Generated or inferred personal experiences, testimonials, endorsements and opinions SHALL NOT appear anywhere.
 
 #### Scenario: Approved introduction reproduced verbatim
 - **WHEN** the README is generated
@@ -239,3 +243,29 @@ Every in-page link in the README (`](#…)`) SHALL resolve to a heading in the s
 #### Scenario: All links checked
 - **WHEN** the committed README is checked by the test suite
 - **THEN** every `#anchor` matches exactly one rendered heading, and every relative path exists
+
+### Requirement: README template
+The README's fixed text and section order SHALL live in `templates/README.template.md`. The generator SHALL fill it with the standard library's `string.Template.substitute()`. The data-driven blocks SHALL each have exactly one placeholder: `$stats`, `$contents`, `$categories`, `$resources` and `$collections`. Generation SHALL fail if a placeholder is unknown, missing or malformed.
+
+#### Scenario: Placeholders used exactly once
+- **WHEN** the test suite runs
+- **THEN** the template contains each of the five placeholders exactly once and no other `$` placeholder
+
+#### Scenario: Unknown placeholder fails
+- **WHEN** the template contains `$unknown`
+- **THEN** the generator exits non-zero and leaves `README.md` unchanged
+
+### Requirement: Generated blocks fit the template
+Dataset text containing `$` SHALL be output literally. A section with no entries SHALL render as an empty block and SHALL NOT leave extra blank lines. The Contents list SHALL be derived from the rendered `##` headings.
+
+#### Scenario: Dollar sign in data
+- **WHEN** a talk title contains `$5`
+- **THEN** the generated README shows `$5` in that talk's row and generation succeeds
+
+#### Scenario: Empty optional section
+- **WHEN** there are no supplementary resources
+- **THEN** the README has no Additional Resources or Related Collections section, and never two consecutive blank lines
+
+#### Scenario: Renamed fixed section
+- **WHEN** the template's `## Contributing` heading is renamed
+- **THEN** the regenerated Contents links to the new heading's anchor without any change to Python code

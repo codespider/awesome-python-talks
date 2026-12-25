@@ -18,7 +18,7 @@
 
 ## 4. Pull request and hosted verification
 
-- [ ] 4.1 Rebase the feature branch onto `origin/main`, push it, and open a PR against `main`. Verify that the PR shows `quality` and `CI result` running
+- [x] 4.1 Rebase the feature branch onto `origin/main`, push it, and open a PR against `main`. Verify that the PR shows `quality` and `CI result` running
 - [ ] 4.2 While the first run is in progress, push a follow-up commit that ticks `standardise-ci-quality-gate` tasks 3.1 and 3.2. Verify with `gh run list --branch <branch>` that the earlier run concluded `cancelled` and the new run completes. If the earlier run finished first, retry
 
 ## 5. Archive open changes

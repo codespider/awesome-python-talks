@@ -13,5 +13,5 @@
 
 ## 3. Hosted verification (after a pull request is opened)
 
-- [ ] 3.1 Confirm the PR shows `quality` and a check named exactly `CI result`, both passing
-- [ ] 3.2 Push a genuine follow-up commit while CI runs and confirm the earlier run is cancelled and the new commit receives a full run
+- [x] 3.1 Confirm the PR shows `quality` and a check named exactly `CI result`, both passing
+- [x] 3.2 Push a genuine follow-up commit while CI runs and confirm the earlier run is cancelled and the new commit receives a full run

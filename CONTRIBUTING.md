@@ -59,7 +59,7 @@ Resources in `data/resources.yaml` use `title`, `type` (one of `article`, `book`
 
 ## Checks and README
 
-You need [uv](https://docs.astral.sh/uv/). It installs the locked dependencies automatically. From the repository root:
+You need [uv](https://docs.astral.sh/uv/); [just](https://just.systems/) is optional. `just sync` installs the locked dependencies, `just check` runs every check below offline, and `just ci-checks` is the full local equivalent of CI. From the repository root:
 
 ```sh
 uv run ruff check .                                           # lint

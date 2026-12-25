@@ -2,7 +2,7 @@
 
 # ![Awesome Python Talks](assets/banner.png "A speaker presenting the Python logo to a conference audience")
 
-[![CI](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml)
+[![CI](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/codespider/awesome-python-talks/actions/workflows/ci.yml)
 
 A personal collection of Python talks, conference presentations and tutorials I've gathered over the years, covering everything from Python idioms and internals to software architecture and engineering practices.
 

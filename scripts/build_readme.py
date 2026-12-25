@@ -30,7 +30,7 @@ BANNER = f'# ![{BANNER_ALT}]({BANNER_PATH} "{BANNER_TITLE}")'  # the banner is t
 # Fixed (not detected from git) so the output is identical in forks, clones and CI.
 REPOSITORY = "codespider/awesome-python-talks"
 CI_WORKFLOW = "ci.yml"
-DEFAULT_BRANCH = "master"
+DEFAULT_BRANCH = "main"
 CI_WORKFLOW_URL = f"https://github.com/{REPOSITORY}/actions/workflows/{CI_WORKFLOW}"
 BADGE = f"[![CI]({CI_WORKFLOW_URL}/badge.svg?branch={DEFAULT_BRANCH})]({CI_WORKFLOW_URL})"
 

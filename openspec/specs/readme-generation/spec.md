@@ -174,7 +174,7 @@ Directly below the banner, the README SHALL show one CI status badge. The badge 
 
 #### Scenario: Badge placement and target
 - **WHEN** the README is generated
-- **THEN** the paragraph after the banner is the CI badge image for `ci.yml` on `master`, wrapped in a link to that workflow's GitHub Actions page
+- **THEN** the paragraph after the banner is the CI badge image for `ci.yml` on `main`, wrapped in a link to that workflow's GitHub Actions page
 
 ### Requirement: Banner
 The README's only H1 SHALL be the owner-supplied banner image `assets/banner.png`, a 2048 × 512 PNG referenced by a relative path. The image's alt text, "Awesome Python Talks", is the heading's accessible text. Its title SHALL be "A speaker presenting the Python logo to a conference audience". There SHALL be no separate visible title text. No text SHALL state or imply affiliation with or endorsement by the Python Software Foundation.

@@ -24,7 +24,7 @@
 ## 5. Archive open changes
 
 - [x] 5.1 Archive `standardise-ci-quality-gate` (`openspec archive standardise-ci-quality-gate --yes`). Verify that `openspec/specs/continuous-integration/spec.md` now contains the `Aggregate CI result` requirement, and commit
-- [ ] 5.2 Tick tasks 1.1–5.1 and archive this change (`openspec archive rename-default-branch-to-main --yes`). Verify that `openspec list` shows no active changes, that `openspec validate --specs --strict` passes, and that `rg -n master openspec/specs` finds nothing. Then commit and push
+- [x] 5.2 Tick tasks 1.1–5.1 and archive this change (`openspec archive rename-default-branch-to-main --yes`). Verify that `openspec list` shows no active changes, that `openspec validate --specs --strict` passes, and that `rg -n master openspec/specs` finds nothing. Then commit and push
 
 ## Workflow follow-up
 

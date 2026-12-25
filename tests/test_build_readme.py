@@ -254,7 +254,7 @@ def test_head_banner_badge_introduction_then_stats():
     assert blocks[1] == (
         '# ![Awesome Python Talks](assets/banner.png "A speaker presenting the Python logo to a conference audience")'
     )
-    assert blocks[2] == f"[![CI]({workflow}/badge.svg?branch=master)]({workflow})"
+    assert blocks[2] == f"[![CI]({workflow}/badge.svg?branch=main)]({workflow})"
     assert blocks[3] == build_readme.INTRODUCTION
     assert blocks[4] == stats(talks, [])
     assert blocks[5].startswith("## Contents")

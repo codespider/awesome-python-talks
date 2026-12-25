@@ -77,7 +77,7 @@ The reconciliation check only concerns the historical 2017 bookmarks in `archive
 
 ## Continuous integration
 
-Every pull request to `master`, and every push to `master`, runs the CI workflow. It runs the first six commands above (everything except regeneration), each as a separate step, so a failure names the check. It runs offline after installing the locked dependencies, and it never changes or commits files. A final **CI result** check passes only if all of them passed, and pushing a new commit to a pull request cancels the run for the previous one.
+Every pull request to `main`, and every push to `main`, runs the CI workflow. It runs the first six commands above (everything except regeneration), each as a separate step, so a failure names the check. It runs offline after installing the locked dependencies, and it never changes or commits files. A final **CI result** check passes only if all of them passed, and pushing a new commit to a pull request cancels the run for the previous one.
 
 - **README is out of date:** run `uv run python scripts/build_readme.py` and commit the updated `README.md` together with your data change.
 - **Formatting fails:** run `uv run ruff format .` and commit the result.

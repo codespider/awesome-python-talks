@@ -19,11 +19,11 @@
 ## 4. Pull request and hosted verification
 
 - [x] 4.1 Rebase the feature branch onto `origin/main`, push it, and open a PR against `main`. Verify that the PR shows `quality` and `CI result` running
-- [ ] 4.2 While the first run is in progress, push a follow-up commit that ticks `standardise-ci-quality-gate` tasks 3.1 and 3.2. Verify with `gh run list --branch <branch>` that the earlier run concluded `cancelled` and the new run completes. If the earlier run finished first, retry
+- [x] 4.2 While the first run is in progress, push a follow-up commit that ticks `standardise-ci-quality-gate` tasks 3.1 and 3.2. Verify with `gh run list --branch <branch>` that the earlier run concluded `cancelled` and the new run completes. If the earlier run finished first, retry
 
 ## 5. Archive open changes
 
-- [ ] 5.1 Archive `standardise-ci-quality-gate` (`openspec archive standardise-ci-quality-gate --yes`). Verify that `openspec/specs/continuous-integration/spec.md` now contains the `Aggregate CI result` requirement, and commit
+- [x] 5.1 Archive `standardise-ci-quality-gate` (`openspec archive standardise-ci-quality-gate --yes`). Verify that `openspec/specs/continuous-integration/spec.md` now contains the `Aggregate CI result` requirement, and commit
 - [ ] 5.2 Tick tasks 1.1–5.1 and archive this change (`openspec archive rename-default-branch-to-main --yes`). Verify that `openspec list` shows no active changes, that `openspec validate --specs --strict` passes, and that `rg -n master openspec/specs` finds nothing. Then commit and push
 
 ## Workflow follow-up

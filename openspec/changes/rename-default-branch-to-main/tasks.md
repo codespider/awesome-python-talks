@@ -13,8 +13,8 @@
 
 ## 3. Rename on GitHub
 
-- [ ] 3.1 Rename `master` to `main` with `gh api -X POST repos/codespider/awesome-python-talks/branches/master/rename -f new_name=main`. Verify that `gh repo view --json defaultBranchRef` reports `main` and that the `protect-default-branch` ruleset still targets `~DEFAULT_BRANCH`
-- [ ] 3.2 Update the local clone (`git branch -m master main`, `git fetch origin`, `git branch -u origin/main main`, `git remote set-head origin -a`), then verify that `git branch -vv` shows `main` tracking `origin/main`
+- [x] 3.1 Rename `master` to `main` with `gh api -X POST repos/codespider/awesome-python-talks/branches/master/rename -f new_name=main`. Verify that `gh repo view --json defaultBranchRef` reports `main` and that the `protect-default-branch` ruleset still targets `~DEFAULT_BRANCH`
+- [x] 3.2 Update the local clone (`git branch -m master main`, `git fetch origin`, `git branch -u origin/main main`, `git remote set-head origin -a`), then verify that `git branch -vv` shows `main` tracking `origin/main`
 
 ## 4. Pull request and hosted verification
 

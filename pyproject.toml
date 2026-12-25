@@ -19,7 +19,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 130
-target-version = "py310"
+target-version = "py314"
 extend-exclude = ["archive"]  # historical artefacts are never reformatted or linted
 
 [tool.ruff.lint]

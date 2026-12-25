@@ -43,8 +43,11 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
 
-      - name: Install dependencies from uv.lock
-        run: uv sync --locked
+      - name: Set up just
+        uses: codespider/.github/.github/actions/setup-just@da0a35cc1ec561117477b1a9f42c96869c4a75b1 # v0.1.0
+
+      - name: Install dependencies from uv.lock (just sync)
+        run: just sync
         env:
           UV_PYTHON: ${{ steps.python.outputs.python-path }}
 
@@ -65,70 +68,41 @@ jobs:
               sys.exit("yt-dlp is installed; the linkcheck group must not be installed in CI")
           EOF
 
-      - name: Lint
+      - name: Lint (just lint)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync ruff check .
+        run: just lint
 
-      - name: Formatting
+      - name: Formatting (just format-check)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync ruff format --check .
+        run: just format-check
 
-      - name: Tests
+      - name: Tests (just test)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync pytest -q
+        run: just test
 
-      - name: Dataset validation
+      - name: Dataset validation (just validate)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync python scripts/validate_data.py
+        run: just validate
 
-      - name: README freshness
+      - name: README freshness (just readme-check)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync python scripts/build_readme.py --check
+        run: just readme-check
 
-      - name: Historical archive reconciliation
+      - name: Historical archive reconciliation (just reconcile-bookmarks)
         if: ${{ !cancelled() && steps.isolation.outcome == 'success' }}
-        run: uv run --offline --no-sync python scripts/validate_data.py --reconcile-bookmarks
+        run: just reconcile-bookmarks
 
   ci-result:
     name: CI result
     # always(): a skipped aggregate would count as passing in branch
     # protection, so it must run (and fail) even when its needs did not pass.
     if: ${{ always() }}
-    # Required jobs. Keep this list and REQUIRED_JOBS below identical.
     needs: [quality]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     steps:
-      # Fails closed: an empty list, a mismatch between needs and
-      # REQUIRED_JOBS, or any result other than "success" (failure,
-      # cancelled, skipped, missing, empty, unknown) fails this check.
-      - name: Check required jobs
-        shell: bash
-        env:
-          REQUIRED_JOBS: quality
-          NEEDS_JSON: ${{ toJSON(needs) }}
-        run: |
-          set -euo pipefail
-          read -r -a required <<< "${REQUIRED_JOBS}"
-          if [ "${#required[@]}" -eq 0 ]; then
-            echo "::error title=CI result::No required jobs are configured."
-            exit 1
-          fi
-          declared="$(jq -r 'keys | join(" ")' <<< "${NEEDS_JSON}")"
-          expected="$(printf '%s\n' "${required[@]}" | LC_ALL=C sort | paste -sd ' ' -)"
-          if [ "${declared}" != "${expected}" ]; then
-            echo "::error title=CI result::needs (${declared}) does not match REQUIRED_JOBS (${expected})."
-            exit 1
-          fi
-          failed=0
-          for job in "${required[@]}"; do
-            result="$(jq -r --arg job "${job}" '.[$job].result // "missing"' <<< "${NEEDS_JSON}")"
-            if [ "${result}" = "success" ]; then
-              echo "${job}: success"
-            else
-              echo "::error title=CI result::Required job '${job}' finished with '${result:-empty}'."
-              failed=1
-            fi
-          done
-          exit "${failed}"
+      - uses: codespider/.github/.github/actions/ci-result@da0a35cc1ec561117477b1a9f42c96869c4a75b1 # v0.1.0
+        with:
+          required-jobs: quality
+          needs-json: ${{ toJSON(needs) }}

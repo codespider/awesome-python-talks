@@ -2,7 +2,7 @@
 name = "awesome-python-talks"
 version = "0"
 description = "Curated Python talks: dataset, validation and README generation"
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = ["pyyaml"]
 
 [dependency-groups]
